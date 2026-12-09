@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veristack synthetic document demo</title>
+<link rel="stylesheet" href="common.css" />
+<style>
+  main > section.active { display: block; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: 10px; align-items: end; }
+  .filters label { margin-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+  .tpl { border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; background: #fff; font-size: 13px; }
+  .tpl:hover { border-color: var(--accent); }
+  .tpl.off { opacity: .45; cursor: not-allowed; }
+  .tpl img { width: 100%; height: 105px; object-fit: cover; border-radius: 6px; background: var(--bg); display: block; margin-bottom: 6px; }
+  .tpl small { color: var(--muted); display: block; }
+  .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 16px; color: var(--muted); font-size: 13px; }
+  .studio { display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 20px; align-items: start; margin-top: 16px; }
+  @media (max-width: 900px) { .studio, .filters { grid-template-columns: 1fr; } }
+  .designs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .designs label { margin: 0; flex: 0 0 96px; font-weight: 400; font-size: 12px; text-align: center; cursor: pointer; }
+  .designs img { width: 96px; height: 64px; object-fit: cover; border-radius: 6px; border: 2px solid var(--line); display: block; }
+  .designs input { display: none; }
+  .designs input:checked + img { border-color: var(--accent); }
+  .fgrid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 10px; }
+  .fgrid > div { grid-column: span 6; }
+  .fgrid > .w-half { grid-column: span 3; } .fgrid > .w-third { grid-column: span 2; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 4px 12px 12px; margin: 12px 0 0; }
+  legend { font-weight: 700; font-size: 13px; padding: 0 6px; }
+  .problems { margin: 10px 0 0; padding-left: 18px; color: var(--bad); font-size: 13px; }
+  img.doc { max-width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; margin: 10px 0; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .actions .btn { width: auto; flex: 1; }
+  .saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .saved .card { padding: 10px; font-size: 13px; }
+  .saved img { width: 100%; border-radius: 6px; background: var(--bg); cursor: pointer; }
+  .back { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Veristack | Synthetic documents</h1>
+  <span>Fictional, clearly synthetic test documents for QA. Previews are watermarked until finalized.</span>
+  <span id="balance"></span>
+</header>
+
+<nav id="tabs">
+  <button data-tab="catalog" class="active">Templates</button>
+  <button data-tab="saved">Saved documents</button>
+</nav>
+
+<main>
+  <section id="catalog" class="active">
+    <div id="browse">
+      <div class="card">
+        <div class="filters">
+          <div><label>Country</label><select id="f-country"><option value="">All countries</option></select></div>
+          <div><label>Document type</label><select id="f-type"><option value="">All types</option></select></div>
+          <div><label>Search</label><input type="text" id="f-q" placeholder="title or country" /></div>
+          <div><label><input type="checkbox" id="f-avail" checked /> Available only</label></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+    <div id="studio" hidden></div>
+  </section>
+
+  <section id="saved">
+    <div class="card">
+      <h2>Saved documents</h2>
+      <p class="hint"><code class="ep">GET /synthetic/saved</code> Your recent generated documents (free).</p>
+      <div class="saved" id="saved-list"></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
