@@ -15,8 +15,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/veristack-ai/synthetic-test-documents-api-go/internal/exutil"
-	"github.com/veristack-ai/synthetic-test-documents-api-go/veristack"
+	"github.com/veristack-id/synthetic-test-documents-api-go/internal/exutil"
+	"github.com/veristack-id/synthetic-test-documents-api-go/veristack"
 )
 
 func main() {

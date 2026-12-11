@@ -16,7 +16,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/veristack-ai/synthetic-test-documents-api-go/internal/exutil"
+	"github.com/veristack-id/synthetic-test-documents-api-go/internal/exutil"
 )
 
 // Veristack paths the proxy forwards. Anything else gets a 404.
